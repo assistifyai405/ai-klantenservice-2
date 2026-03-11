@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  chatbots  Chatbot[]
+}
+
+model Chatbot {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  websiteUrl  String
+  widgetColor String   @default("#3B82F6")
+  welcomeMsg  String   @default("Hallo! Hoe kan ik je helpen?")
+  apiKey      String   @unique @default(cuid())
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id])
+}
